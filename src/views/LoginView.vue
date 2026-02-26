@@ -85,19 +85,15 @@ const userStore = useUserStore()
 const email = ref('')
 const password = ref('')
 
-const handleLogin = () => {
-  // Dalam production, ini akan melakukan validasi ke backend/Neon database
+const handleLogin = async () => {
   if (email.value && password.value) {
-    const userData = {
-      id: Date.now(),
-      name: email.value.split('@')[0],
-      email: email.value,
-      avatar: null,
-      bio: 'Penulis yang sedang mencari inspirasi di setiap kata.'
-    }
+    const result = await userStore.login(email.value, password.value)
     
-    userStore.setUser(userData)
-    router.push('/')
+    if (result.success) {
+      router.push('/')
+    } else {
+      alert('Login gagal: ' + result.error)
+    }
   }
 }
 

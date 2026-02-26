@@ -90,27 +90,22 @@ const updateWritingTime = () => {
   writingTime.value = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
 
-const saveDraft = () => {
-  const projectId = route.query.projectId
+const saveDraft = async () => {
   const projectData = {
+    id: route.query.projectId || null,
     title: title.value || 'Tanpa Judul',
     content: content.value,
     category: currentPrompt.value?.category || 'Fiksi',
-    updatedAt: new Date()
+    promptId: currentPrompt.value?.id || null
   }
   
-  if (projectId) {
-    projectStore.updateProject(parseInt(projectId), projectData)
+  const result = await projectStore.saveDraft(projectData)
+  
+  if (result.success) {
+    alert('Draft berhasil disimpan!')
   } else {
-    const newProject = {
-      id: Date.now(),
-      ...projectData,
-      createdAt: new Date()
-    }
-    projectStore.addProject(newProject)
+    alert('Gagal menyimpan: ' + result.error)
   }
-  
-  alert('Draft berhasil disimpan!')
 }
 
 const publish = () => {

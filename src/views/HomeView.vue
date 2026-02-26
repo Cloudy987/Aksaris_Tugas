@@ -20,8 +20,16 @@ import { useUserStore } from '../stores'
 
 const userStore = useUserStore()
 
+import { usePromptStore } from '../stores'
+
 onMounted(() => {
   userStore.loadUser()
+  
+  const promptStore = usePromptStore()
+  promptStore.fetchPrompts()
+  
+  const projectStore = useProjectStore()
+  projectStore.fetchProjects()
 })
 </script>
 
